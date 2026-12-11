@@ -1,4 +1,4 @@
-FROM composer:2.0 as composer
+FROM composer:2.10@sha256:2cf275428757e5435a667bfc0d038b14520ca02be2b1b70d44a05c8c19e2de48 as composer
 
 COPY composer.lock /src/
 COPY composer.json /src/
@@ -10,7 +10,7 @@ WORKDIR /src/
 
 RUN composer install --ignore-platform-reqs --optimize-autoloader --prefer-dist
 
-FROM php:8.5-cli as build
+FROM php:8.6-cli@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13 as build
 
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
@@ -44,7 +44,7 @@ RUN CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build && \
 RUN cp target/$(uname -m)-unknown-linux-musl/debug/libphp_scrypt.so target/libscrypt_php_alpine.so
 
 # Create GNU Image
-FROM php:8.5-cli as gnu
+FROM php:8.6-cli@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13 as gnu
 
 WORKDIR /usr/src/code
 
@@ -59,7 +59,7 @@ COPY ./tests /src/tests
 
 ENTRYPOINT ["tail", "-f", "/dev/null"]
 
-FROM php:8.5-cli-alpine as alpine
+FROM php:8.6-cli-alpine@sha256:ca671116dd094a156512b434feecf5b5c36864b06813135e356d3259fd453b19 as alpine
 
 WORKDIR /usr/src/code
 
